@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Satisfaction Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Customer Satisfaction Management System</h1>
+            <p>Comprehensive analysis and keyword search tools for customer feedback management</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="task1">Task 1: Branch Analysis</button>
+            <button class="tab-button" data-tab="task2">Task 2: Keyword Search</button>
+        </div>
+
+        <!-- Task 1: Branch Analysis -->
+        <div id="task1" class="tab-content active">
+            <div class="task-section">
+                <h2>Branch Data Analysis</h2>
+                <p>Upload branch files or use sample data to calculate weighted satisfaction scores and identify low satisfaction customers.</p>
+
+                <div class="upload-section">
+                    <h3>Data Input</h3>
+                    <div class="input-methods">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">📁</div>
+                            <p>Drop branch files here or click to browse</p>
+                            <p class="upload-hint">Expected format: feedback_score staff_score product_score overall_score customer_id</p>
+                            <input type="file" id="fileInput" multiple accept=".txt" hidden>
+                        </div>
+                        <div class="sample-data-section">
+                            <button class="btn btn--secondary" id="loadSampleData">Load Sample Data</button>
+                            <p>Load BR001.txt, BR002.txt, and BR003.txt sample files</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-section" id="task1Results">
+                    <h3>Analysis Results</h3>
+                    <div id="branchSummary" class="summary-card">
+                        <p>No data loaded. Please upload files or load sample data.</p>
+                    </div>
+                    <div id="branchDetails"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task 2: Keyword Search -->
+        <div id="task2" class="tab-content">
+            <div class="task-section">
+                <h2>Keyword Search in Customer Feedback</h2>
+                <p>Search for keywords in customer feedback reports with case-insensitive matching.</p>
+
+                <div class="feedback-section">
+                    <h3>Feedback Report</h3>
+                    <div class="input-methods">
+                        <textarea id="feedbackText" placeholder="Paste your customer feedback report here..." rows="8"></textarea>
+                        <button class="btn btn--secondary" id="loadSampleFeedback">Load Sample Feedback Report</button>
+                    </div>
+                </div>
+
+                <div class="search-section">
+                    <h3>Keyword Search</h3>
+                    <div class="search-input">
+                        <input type="text" id="keywordInput" placeholder="Enter keyword to search...">
+                        <button class="btn btn--primary" id="searchButton">Search</button>
+                        <button class="btn btn--secondary" id="clearHistory">Clear History</button>
+                    </div>
+
+                    <div class="search-results">
+                        <div id="currentResult" class="result-card">
+                            <p>Enter a keyword to start searching...</p>
+                        </div>
+
+                        <div class="search-history">
+                            <h4>Search History</h4>
+                            <div id="searchHistoryList">
+                                <p class="no-history">No searches performed yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
